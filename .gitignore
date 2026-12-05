@@ -1,0 +1,18 @@
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies and build outputs (none are required by the theme today)
+node_modules/
+vendor/
+dist/
+build/
+
+# Temporary and generated files
+*.log
+*.zip
+.env
+.env.*
+!.env.example
