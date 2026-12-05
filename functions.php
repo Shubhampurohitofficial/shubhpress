@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SHUBHPRESS_VERSION', '1.0.0' );
+define( 'SHUBHPRESS_VERSION', '1.1.0' );
 
 /** Register theme features and navigation locations. */
 function shubhpress_setup() {
@@ -21,7 +21,8 @@ function shubhpress_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
-	add_editor_style( 'style.css' );
+	add_editor_style( 'assets/css/design-tokens.css' );
+	add_editor_style( 'assets/css/global.css' );
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'appearance-tools' );
 	add_theme_support(
@@ -47,9 +48,20 @@ function shubhpress_setup() {
 }
 add_action( 'after_setup_theme', 'shubhpress_setup' );
 
-/** Enqueue the theme stylesheet. */
+/** Enqueue design tokens before global styles for frontend and editor parity. */
 function shubhpress_enqueue_assets() {
-	wp_enqueue_style( 'shubhpress-style', get_stylesheet_uri(), array(), SHUBHPRESS_VERSION );
+	wp_enqueue_style(
+		'shubhpress-design-tokens',
+		get_theme_file_uri( 'assets/css/design-tokens.css' ),
+		array(),
+		SHUBHPRESS_VERSION
+	);
+	wp_enqueue_style(
+		'shubhpress-global',
+		get_theme_file_uri( 'assets/css/global.css' ),
+		array( 'shubhpress-design-tokens' ),
+		SHUBHPRESS_VERSION
+	);
 }
 add_action( 'wp_enqueue_scripts', 'shubhpress_enqueue_assets' );
 
