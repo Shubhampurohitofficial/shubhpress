@@ -1,0 +1,8 @@
+{
+  "name": "shubhpress/theme-development",
+  "description": "Development-only WordPress API definitions for ShubhPress editor diagnostics.",
+  "private": true,
+  "require-dev": {
+    "php-stubs/wordpress-stubs": "^7.1"
+  }
+}

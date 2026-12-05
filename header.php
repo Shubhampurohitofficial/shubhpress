@@ -13,30 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main-content"><?php esc_html_e( 'Skip to content', 'shubhpress' ); ?></a>
-<header class="site-header">
-	<div class="site-header__inner sp-container">
-		<div class="site-branding">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
-			<?php else : ?>
-				<a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
-				<?php $description = get_bloginfo( 'description', 'display' ); ?>
-				<?php if ( $description || is_customize_preview() ) : ?>
-					<p class="site-description"><?php echo esc_html( $description ); ?></p>
-				<?php endif; ?>
-			<?php endif; ?>
-		</div>
-		<nav class="primary-navigation" aria-label="<?php esc_attr_e( 'Primary navigation', 'shubhpress' ); ?>">
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'primary',
-					'container'      => false,
-					'menu_class'     => 'menu',
-					'fallback_cb'    => false,
-				)
-			);
-			?>
-		</nav>
-	</div>
-</header>
+<?php get_template_part( 'template-parts/header/site-header' ); ?>
+<?php
+$ad_below_header = shubhpress_get_option( 'ad_below_header', '' );
+if ( $ad_below_header ) : ?>
+	<div class="sp-container ad-slot" aria-label="<?php esc_attr_e( 'Advertisement', 'shubhpress' ); ?>"><?php echo $ad_below_header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+<?php endif; ?>

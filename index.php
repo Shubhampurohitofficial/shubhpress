@@ -3,14 +3,16 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-get_header();
+if ( function_exists( 'get_header' ) ) {
+	get_header();
+}
 ?>
 <main id="main-content" class="sp-container sp-main">
 	<?php if ( have_posts() ) : ?>
 		<?php if ( is_home() && ! is_front_page() ) : ?>
 			<header class="archive-heading"><p class="eyebrow"><?php esc_html_e( 'Journal', 'shubhpress' ); ?></p><h1><?php single_post_title(); ?></h1></header>
 		<?php endif; ?>
-		<div class="post-grid">
+		<div class="<?php echo 'list' === shubhpress_get_option( 'archive_layout', 'grid' ) ? 'post-list' : 'post-grid'; ?>">
 			<?php while ( have_posts() ) : ?>
 				<?php the_post(); ?>
 				<article <?php post_class( 'post-card' ); ?>>
